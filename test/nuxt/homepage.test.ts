@@ -7,4 +7,16 @@ describe('Homepage', () => {
     const wrapper = await mountSuspended(Index);
     expect(wrapper.find('h1').text()).toBe('The perfect pair for your plate.');
   });
+
+  it('should render 3 feature cards', async () => {
+    const wrapper = await mountSuspended(Index);
+    const cards = wrapper.findAll('.feature-card');
+    expect(cards.length).toBe(3);
+  });
+
+  it('should render 3 combo cards', async () => {
+    const wrapper = await mountSuspended(Index);
+    const cards = wrapper.findAll('.combo-card');
+    expect(cards.length).toBe(3);
+  });
 });
